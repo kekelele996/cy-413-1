@@ -94,3 +94,37 @@ export interface ProfileReport {
   journal_count: number;
 }
 
+export interface WeeklyReportAssessment {
+  id: number;
+  assessment_id: number;
+  title: string;
+  category: string;
+  score: number;
+  result_level: string;
+  suggestion: string;
+  created_at: string;
+}
+
+export interface WeeklyReportJournal {
+  id: number;
+  title: string;
+  content_snippet: string;
+  mood_level: number;
+  created_at: string;
+}
+
+export interface WeeklyReport {
+  id: number;
+  user_id: number;
+  week_start: string;
+  week_end: string;
+  avg_mood: number;
+  mood_count: number;
+  assessment_count: number;
+  journal_count: number;
+  top_tags: MoodTag[];
+  assessment_summary: WeeklyReportAssessment[];
+  journal_highlights: WeeklyReportJournal[];
+  created_at: string;
+}
+

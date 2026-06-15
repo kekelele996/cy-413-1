@@ -23,5 +23,7 @@ LOG_TEMPLATES = {
     "ERROR_WRAPPED": "Error[code={code}] entity={entity} message={message}",
     "AUDIT_WRITE": "Audit[method={method}] path={path} actor={actor}",
     "HEALTH_CHECK": "Health[service=MindGarden] checked",
+    "WEEKLY_REPORT_LIST": "WeeklyReport[user_id={user_id}] list requested",
+    "WEEKLY_REPORT_GENERATE": "WeeklyReport[user_id={user_id}] generate week_start={week_start} week_end={week_end}",
 }
 

@@ -1,4 +1,5 @@
 import { Button, List, Statistic } from 'antd';
+import { FileText } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AssessmentCard } from '../components/common/AssessmentCard';
@@ -39,6 +40,24 @@ export function Dashboard() {
         </div>
         <div className="panel">
           <Statistic title="主要标签" value={stats.dominantTag} />
+        </div>
+      </section>
+
+      <section className="panel" style={{ marginBottom: 18, background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent), color-mix(in srgb, var(--accent) 10%, transparent))' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <div>
+            <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <FileText size={18} style={{ color: 'var(--primary)' }} />
+              心理周报
+            </h2>
+            <p style={{ margin: '6px 0 0', color: 'var(--muted)' }}>每周沉淀一次你的心理状态，观察情绪、测评和日记的变化轨迹。</p>
+          </div>
+          <Button type="primary" size="large">
+            <Link to="/weekly-reports">
+              <FileText size={14} style={{ marginRight: 6, verticalAlign: '-2px' }} />
+              查看周报
+            </Link>
+          </Button>
         </div>
       </section>
 

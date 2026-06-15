@@ -54,6 +54,22 @@ CREATE TABLE IF NOT EXISTS journals (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS weekly_reports (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  week_start DATE NOT NULL,
+  week_end DATE NOT NULL,
+  avg_mood FLOAT NOT NULL DEFAULT 0,
+  mood_count INTEGER NOT NULL DEFAULT 0,
+  assessment_count INTEGER NOT NULL DEFAULT 0,
+  journal_count INTEGER NOT NULL DEFAULT 0,
+  top_tags TEXT[] NOT NULL DEFAULT '{}',
+  assessment_summary JSONB NOT NULL DEFAULT '[]',
+  journal_highlights JSONB NOT NULL DEFAULT '[]',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(user_id, week_start, week_end)
+);
+
 INSERT INTO users (email, password_hash, nickname, avatar, birth_date, gender, role)
 VALUES (
   'demo@mindgarden.example.com',
